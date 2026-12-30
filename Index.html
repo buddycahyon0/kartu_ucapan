@@ -1,0 +1,1904 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Untuk Hani</title>
+
+    <!-- Open Graph / Preview Kartu WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Untuk Hani Tercinta ✨">
+    <meta property="og:description" content="Ada kejutan kecil untuk merayakan hari spesialmu. Ketuk untuk membuka 💌">
+    <meta property="og:image" content="https://placehold.co/1200x630/231034/fde68a?text=Untuk+Hani+Tercinta">
+    <meta property="og:url" content="https://username.github.io/nama-repo/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Untuk Hani Tercinta ✨">
+    <meta name="twitter:description" content="Ada kejutan kecil untuk merayakan hari spesialmu. Ketuk untuk membuka 💌">
+    <meta name="twitter:image" content="https://placehold.co/1200x630/231034/fde68a?text=Untuk+Hani+Tercinta">
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Fraunces (Modern Editorial) & Outfit (Sleek Geometric) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================
+           THEME TOKENS & VELVET GLASSMORPHISM
+           ========================================== */
+        :root {
+            --bg-deep: #11081b;
+            --bg-plum: #241136;
+            --rose-gold: #f4a2b8;
+            --gold-soft: #fde68a;
+            --glass-bg: rgba(255, 255, 255, 0.06);
+            --glass-border: rgba(244, 162, 184, 0.22);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Outfit', sans-serif;
+            background: radial-gradient(circle at top, #2a1340 0%, #0e0617 65%, #09040f 100%);
+            color: #fdf2f8;
+            margin: 0;
+            padding: 0;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .font-serif-display {
+            font-family: 'Fraunces', serif;
+            letter-spacing: -0.015em;
+        }
+
+        .font-accent {
+            font-family: 'Fraunces', serif;
+            font-style: italic;
+            font-weight: 500;
+            letter-spacing: -0.01em;
+        }
+
+        /* Mobile App Shell */
+        .app-shell {
+            width: 100%;
+            max-width: 440px;
+            min-height: 100dvh;
+            background: linear-gradient(180deg, #13091f 0%, #231034 52%, #140921 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 28px 70px rgba(0, 0, 0, 0.78), 0 0 0 1px rgba(244, 162, 184, 0.16);
+        }
+
+        @media (min-width: 480px) {
+            .app-shell {
+                min-height: 92dvh;
+                height: 840px;
+                border-radius: 36px;
+                border: 6px solid rgba(255, 255, 255, 0.08);
+            }
+        }
+
+        /* Glassmorphism Surfaces */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.055);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.28);
+        }
+
+        .glass-card-warm {
+            background: linear-gradient(145deg, rgba(244, 162, 184, 0.14), rgba(251, 191, 36, 0.07));
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(244, 162, 184, 0.3);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.32);
+        }
+
+        /* Primary Gradient Button */
+        .btn-primary {
+            background: linear-gradient(135deg, #ec4899 0%, #c084fc 52%, #f59e0b 100%);
+            box-shadow: 0 10px 26px rgba(236, 72, 153, 0.38);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        /* Stage Transitions */
+        .stage {
+            display: none;
+            opacity: 0;
+            transform: translateY(14px);
+            transition: opacity 0.45s ease, transform 0.45s ease;
+            flex: 1;
+            flex-direction: column;
+            overflow-y: auto;
+            padding-bottom: 100px;
+        }
+        .stage.active {
+            display: flex;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle Scrollbars */
+        .stage::-webkit-scrollbar,
+        .modal-scroll::-webkit-scrollbar {
+            width: 4px;
+            height: 4px;
+        }
+        .stage::-webkit-scrollbar-thumb,
+        .modal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(244, 162, 184, 0.3);
+            border-radius: 10px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Photo Filter Classes (Applied purely from Settings) */
+        .filter-original { filter: none; }
+        .filter-warm { filter: sepia(0.28) contrast(1.06) brightness(1.04) saturate(1.18); }
+        .filter-noir { filter: grayscale(1) contrast(1.22) brightness(0.96); }
+        .filter-rose { filter: sepia(0.18) hue-rotate(-18deg) saturate(1.26) brightness(1.05); }
+        .filter-golden { filter: sepia(0.35) saturate(1.42) contrast(1.05) brightness(1.06); }
+        .filter-fade { filter: contrast(0.86) brightness(1.08) saturate(0.82) sepia(0.12); }
+
+        /* Animations */
+        @keyframes softFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .float-slow {
+            animation: softFloat 4.2s ease-in-out infinite;
+        }
+
+        @keyframes flicker {
+            0%, 100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+            25% { transform: scale(1.07, 0.95) rotate(2deg); opacity: 0.92; }
+            50% { transform: scale(0.94, 1.09) rotate(-2deg); opacity: 1; }
+            75% { transform: scale(1.05, 0.97) rotate(1deg); opacity: 0.95; }
+        }
+        .candle-flame {
+            transform-origin: center bottom;
+            animation: flicker 0.85s infinite ease-in-out;
+            filter: drop-shadow(0 0 14px rgba(251, 191, 36, 0.95));
+        }
+
+        @keyframes smokeRise {
+            0% { transform: translateY(0) scale(0.6); opacity: 0.85; }
+            100% { transform: translateY(-50px) scale(2); opacity: 0; }
+        }
+        .smoke-puff {
+            animation: smokeRise 1.6s ease-out forwards;
+        }
+
+        /* Cake Slider */
+        input[type="range"].cake-slider {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 46px;
+            background: rgba(255, 255, 255, 0.09);
+            border: 1px solid rgba(244, 162, 184, 0.4);
+            border-radius: 999px;
+            outline: none;
+            padding: 4px;
+            touch-action: pan-x;
+        }
+        input[type="range"].cake-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 58px;
+            height: 36px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24, #ec4899);
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.5);
+        }
+        input[type="range"].cake-slider::-moz-range-thumb {
+            width: 58px;
+            height: 36px;
+            border-radius: 999px;
+            background: linear-gradient(135deg, #fbbf24, #ec4899);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 14px rgba(251, 191, 36, 0.5);
+        }
+
+        /* Polaroid Card */
+        .polaroid {
+            background: #fdfbf7;
+            color: #271732;
+            padding: 10px 10px 20px 10px;
+            border-radius: 12px;
+            box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
+            transition: transform 0.3s ease;
+        }
+        .polaroid:hover {
+            transform: scale(1.03) rotate(0deg) !important;
+        }
+
+        /* Mystery Envelope Styles */
+        .envelope-card {
+            transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease, box-shadow 0.35s ease;
+        }
+        .envelope-card:not(.locked):not(.opened):hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 28px rgba(244, 162, 184, 0.25);
+        }
+        .envelope-card.locked {
+            opacity: 0.42;
+            filter: grayscale(0.45);
+            pointer-events: none;
+        }
+        @keyframes envelopeReveal {
+            0% { transform: scale(0.9) translateY(8px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .envelope-reveal-anim {
+            animation: envelopeReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        /* Settings Modal Tabs */
+        .edit-tab.active {
+            background: rgba(244, 162, 184, 0.24);
+            color: #fde68a;
+            border-color: rgba(244, 162, 184, 0.5);
+        }
+        .filter-option.active {
+            border-color: #f4a2b8;
+            background: rgba(244, 162, 184, 0.18);
+            box-shadow: 0 0 0 1px rgba(244, 162, 184, 0.5);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="app-shell" id="appShell">
+        <!-- Starlight Particles Canvas -->
+        <canvas id="starsCanvas" class="absolute inset-0 pointer-events-none z-0"></canvas>
+
+        <!-- Confetti Celebration Canvas -->
+        <canvas id="confettiCanvas" class="absolute inset-0 pointer-events-none z-40"></canvas>
+
+        <!-- Top Floating Header -->
+        <header class="relative z-30 flex items-center justify-between px-4 pt-4 pb-2">
+            <!-- Settings Gear Button -->
+            <button id="openSettingsBtn" aria-label="Pengaturan" title="Mode Edit & Pengaturan" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-pink-200 hover:text-white active:scale-95 transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                </svg>
+            </button>
+
+            <!-- Center Step Indicator -->
+            <div id="stageBadge" class="px-3.5 py-1.5 rounded-full glass-card text-[11px] font-medium tracking-wide text-pink-200 hidden">
+                1 / 4 · Tiup Lilin
+            </div>
+
+            <!-- Music Play / Pause Toggle -->
+            <button id="audioToggleBtn" aria-label="Putar atau Jeda Musik" class="w-10 h-10 rounded-full glass-card flex items-center justify-center text-amber-200 hover:text-white active:scale-95 transition">
+                <svg id="audioOnIcon" class="w-5 h-5 hidden" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path>
+                </svg>
+                <svg id="audioOffIcon" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"></path>
+                </svg>
+            </button>
+        </header>
+
+        <!-- Embedded Mini YouTube Player (Visible only when YouTube link is active & playing) -->
+        <div id="youtubeContainer" class="relative z-20 px-4 hidden mb-1">
+            <div class="glass-card rounded-2xl overflow-hidden flex items-center justify-between p-2 gap-2.5">
+                <iframe id="youtubeFrame" class="w-24 h-14 rounded-xl bg-black shrink-0" src="" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+                <div class="flex-1 min-w-0 text-left">
+                    <p class="text-[11px] text-amber-200 font-semibold flex items-center gap-1">♪ Musik YouTube Aktif</p>
+                    <p class="text-[10px] text-white/65 truncate">Mengiringi momen spesialmu</p>
+                </div>
+                <button id="closeYoutubeBtn" class="px-2.5 py-1 rounded-lg bg-white/10 text-[10px] text-white/80 hover:text-white shrink-0">Hentikan</button>
+            </div>
+        </div>
+
+        <!-- MAIN STAGES -->
+        <main class="relative z-10 flex-1 flex flex-col overflow-hidden">
+
+            <!-- STAGE 0: HERO GATE -->
+            <section id="stage-0" class="stage active px-6 pt-8 text-center justify-center items-center">
+                <div class="float-slow mb-5">
+                    <div class="w-24 h-24 mx-auto rounded-full glass-card-warm flex items-center justify-center shadow-[0_0_45px_rgba(244,162,184,0.32)]">
+                        <span class="text-5xl">✨</span>
+                    </div>
+                </div>
+
+                <div class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full glass-card text-[10px] uppercase tracking-[0.22em] text-amber-200 mb-4">
+                    <span>Untuk Momen Spesial</span>
+                </div>
+
+                <h1 id="displayHeroTitle" class="font-serif-display text-4xl sm:text-5xl font-bold leading-tight bg-gradient-to-r from-rose-200 via-pink-100 to-amber-200 bg-clip-text text-transparent mb-3">
+                    Untuk Hani Tercinta
+                </h1>
+
+                <p id="displayHeroSubtitle" class="text-sm text-white/75 leading-relaxed max-w-xs mx-auto mb-8">
+                    Sebuah kejutan kecil yang disiapkan khusus untuk merayakan hari lahirmu. Pastikan suaranya aktif ya.
+                </p>
+
+                <button id="startBtn" class="btn-primary w-full max-w-xs py-4 rounded-2xl font-semibold text-white text-sm tracking-wide flex items-center justify-center gap-2">
+                    <span>Buka Kejutan</span>
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"></path>
+                    </svg>
+                </button>
+
+                <p class="font-accent text-base text-pink-200/90 mt-6">
+                    Dari <span id="displaySenderHero">Suamimu</span>
+                </p>
+            </section>
+
+            <!-- STAGE 1: TIUP LILIN & POTONG KUE RAHASIA -->
+            <section id="stage-1" class="stage px-5 pt-2">
+                <div class="text-center mb-4">
+                    <h2 class="font-serif-display text-3xl font-bold text-rose-100">Tiup Lilin & Potong Kue</h2>
+                    <p id="cakeInstruction" class="text-xs text-white/70 mt-1">
+                        Buat satu harapan terbaik dalam hati, lalu tap lilinnya untuk meniup.
+                    </p>
+                </div>
+
+                <!-- Interactive Cake Arena -->
+                <div class="glass-card rounded-3xl p-5 flex flex-col items-center justify-center relative overflow-hidden min-h-[320px]">
+                    <!-- Candle Area -->
+                    <div id="candleArea" class="relative z-20 flex flex-col items-center cursor-pointer -mb-2 transition-opacity duration-500">
+                        <div id="flameEl" class="candle-flame mb-0.5">
+                            <svg width="26" height="36" viewBox="0 0 26 36">
+                                <path d="M13 2 C13 2 23 14 23 23 C23 29 18.5 34 13 34 C7.5 34 3 29 3 23 C3 14 13 2 13 2Z" fill="#fbbf24"/>
+                                <path d="M13 10 C13 10 18 18 18 24 C18 27.5 15.8 30 13 30 C10.2 30 8 27.5 8 24 C8 18 13 10 13 10Z" fill="#fef3c7"/>
+                            </svg>
+                        </div>
+                        <div id="smokeContainer" class="absolute -top-6 flex gap-1 pointer-events-none"></div>
+                        <div class="w-3.5 h-12 rounded-t-sm bg-gradient-to-b from-pink-200 to-rose-400 shadow-inner border border-white/30 relative overflow-hidden">
+                            <div class="w-full h-1.5 bg-white/40 absolute top-3 -rotate-12"></div>
+                            <div class="w-full h-1.5 bg-white/40 absolute top-7 -rotate-12"></div>
+                        </div>
+                    </div>
+
+                    <!-- Cake Visual Stage -->
+                    <div id="cakeArena" class="relative w-full h-40 flex items-center justify-center select-none">
+                        <!-- Cake Halves Layer -->
+                        <div id="cakeHalvesWrapper" class="relative z-10 flex items-center justify-center w-56 h-32">
+                            <!-- Left Half -->
+                            <div id="cakeLeft" class="w-28 h-32 overflow-hidden will-change-transform">
+                                <svg width="224" height="128" viewBox="0 0 224 128">
+                                    <ellipse cx="112" cy="116" rx="102" ry="10" fill="rgba(255,255,255,0.2)"/>
+                                    <rect x="26" y="64" width="172" height="48" rx="10" fill="#7c2d6e"/>
+                                    <rect x="26" y="84" width="172" height="8" fill="#f9a8d4" opacity="0.65"/>
+                                    <rect x="44" y="28" width="136" height="40" rx="10" fill="#9d174d"/>
+                                    <path d="M44 38 Q56 54 68 40 Q80 56 96 42 Q112 58 128 40 Q144 54 160 40 Q172 52 180 38 L180 28 Q180 20 170 20 L54 20 Q44 20 44 28 Z" fill="#fbcfe8"/>
+                                    <circle cx="58" cy="104" r="3" fill="#fde68a"/>
+                                    <circle cx="78" cy="104" r="3" fill="#fde68a"/>
+                                    <circle cx="98" cy="104" r="3" fill="#fde68a"/>
+                                </svg>
+                            </div>
+                            <!-- Right Half -->
+                            <div id="cakeRight" class="w-28 h-32 overflow-hidden will-change-transform">
+                                <svg width="224" height="128" viewBox="0 0 224 128" style="transform: translateX(-112px);">
+                                    <ellipse cx="112" cy="116" rx="102" ry="10" fill="rgba(255,255,255,0.2)"/>
+                                    <rect x="26" y="64" width="172" height="48" rx="10" fill="#7c2d6e"/>
+                                    <rect x="26" y="84" width="172" height="8" fill="#f9a8d4" opacity="0.65"/>
+                                    <rect x="44" y="28" width="136" height="40" rx="10" fill="#9d174d"/>
+                                    <path d="M44 38 Q56 54 68 40 Q80 56 96 42 Q112 58 128 40 Q144 54 160 40 Q172 52 180 38 L180 28 Q180 20 170 20 L54 20 Q44 20 44 28 Z" fill="#fbcfe8"/>
+                                    <circle cx="126" cy="104" r="3" fill="#fde68a"/>
+                                    <circle cx="146" cy="104" r="3" fill="#fde68a"/>
+                                    <circle cx="166" cy="104" r="3" fill="#fde68a"/>
+                                </svg>
+                            </div>
+                        </div>
+
+                        <!-- Secret Message Card (Highest z-index, centered, FULL WIDTH) -->
+                        <div id="cakeSecret" class="absolute inset-x-1 z-30 flex flex-col items-center justify-center text-center opacity-0 scale-90 pointer-events-none transition-all duration-300">
+                            <div class="w-full glass-card-warm rounded-2xl px-4 py-4 shadow-[0_0_32px_rgba(244,162,184,0.35)] border border-amber-200/40 bg-[#1f0e31]/95">
+                                <span class="text-xl block mb-1.5">💌</span>
+                                <p id="displayCakeSecret" class="text-sm sm:text-[15px] font-medium text-amber-100 leading-relaxed break-words">
+                                    Semoga setiap langkahmu selalu diberkahi kebahagiaan dan cinta yang tak pernah habis.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="blowCandleBtn" class="mt-4 px-5 py-2.5 rounded-full glass-card-warm text-xs font-semibold text-amber-200 hover:bg-amber-400/20 active:scale-95 transition">
+                        🌬️ Tiup Lilin Sekarang
+                    </button>
+
+                    <div id="cutSliderContainer" class="w-full mt-4 hidden">
+                        <p class="text-[11px] text-center text-pink-200 mb-2">Geser ke kanan untuk memotong kue 🔪</p>
+                        <input id="cakeSlider" type="range" min="0" max="100" value="0" class="cake-slider">
+                    </div>
+                </div>
+
+                <div id="cakeUnlockedBanner" class="hidden mt-4 glass-card-warm rounded-2xl p-4 text-center">
+                    <p class="text-xs text-amber-200 font-semibold mb-1">Pesan Rahasia Terbuka! 🎉</p>
+                    <p class="text-xs text-white/80">Tekan Lanjut di bawah untuk membuka kaca berembun.</p>
+                </div>
+            </section>
+
+            <!-- STAGE 2: KACA BEREMBUN (100% OPAQUE FROST) -->
+            <section id="stage-2" class="stage px-5 pt-2">
+                <div class="text-center mb-3">
+                    <h2 class="font-serif-display text-3xl font-bold text-rose-100">Kaca Berembun</h2>
+                    <p class="text-xs text-white/70 mt-1">
+                        Usap kaca di bawah dengan jarimu untuk melihat foto & pesan tersembunyi.
+                    </p>
+                </div>
+
+                <div class="glass-card rounded-3xl p-3 relative">
+                    <div class="relative w-full h-[350px] rounded-2xl overflow-hidden bg-gradient-to-br from-rose-950 via-purple-950 to-slate-950 flex flex-col items-center justify-center p-5 text-center select-none">
+                        <!-- Hidden Content Underneath -->
+                        <div class="w-48 h-36 rounded-xl overflow-hidden border-2 border-white/85 shadow-lg mb-3 bg-gradient-to-br from-fuchsia-900 to-amber-900 flex items-center justify-center relative">
+                            <img id="scratchPhoto" src="" alt="Foto Kenangan" class="filterable-photo w-full h-full object-cover hidden">
+                            <div id="scratchPhotoPlaceholder" class="flex flex-col items-center justify-center p-3 text-center">
+                                <span class="text-2xl mb-1">✨</span>
+                                <span class="font-serif-display text-sm text-rose-100">Kenangan Terindah</span>
+                            </div>
+                        </div>
+                        <p id="displayFogTitle" class="font-serif-display text-xl font-semibold text-amber-200 mb-1.5 leading-tight">
+                            Terima kasih sudah ada...
+                        </p>
+                        <p id="displayFogText" class="text-xs text-white/90 leading-relaxed max-w-[270px]">
+                            Di antara semua kesibukan dan lelahnya hari, pulang ke pelukanmu selalu menjadi bagian terbaik dalam hidupku.
+                        </p>
+
+                        <!-- 100% OPAQUE Frosted Glass Overlay Canvas -->
+                        <canvas id="fogCanvas" class="absolute inset-0 w-full h-full cursor-crosshair touch-none z-20 transition-opacity duration-700"></canvas>
+                    </div>
+
+                    <div class="flex items-center justify-between mt-3 px-1">
+                        <span id="scratchPercent" class="text-[11px] text-white/65">Embun dibersihkan: 0%</span>
+                        <button id="clearFogBtn" class="text-[11px] font-medium text-amber-200 hover:underline active:scale-95 transition">
+                            Bersihkan semua ✨
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 3: SURAT CINTA & GALERI POLAROID -->
+            <section id="stage-3" class="stage px-5 pt-2">
+                <div class="text-center mb-3">
+                    <h2 id="displayLetterTitle" class="font-serif-display text-3xl font-bold text-rose-100">Surat Untukmu</h2>
+                    <p class="text-xs text-white/70 mt-1">Dari hati yang selalu bersyukur memilikimu.</p>
+                </div>
+
+                <!-- Love Letter Card -->
+                <div class="glass-card-warm rounded-3xl p-5 mb-5 relative">
+                    <div class="text-2xl mb-2">💌</div>
+                    <p id="displayLetterSalutation" class="font-serif-display text-xl font-semibold text-amber-200 mb-3">
+                        Selamat ulang tahun, Hani Tercinta.
+                    </p>
+                    <p id="displayLetterBody" class="text-[13px] text-white/90 leading-relaxed whitespace-pre-line">
+Terima kasih sudah menjadi istri sekaligus teman hidup terbaik. Terima kasih untuk setiap sabar, senyum, dan perhatian kecil yang selalu menghangatkan rumah kita.
+
+Di usiamu yang baru ini, aku selalu berdoa semoga kamu senantiasa diberikan kesehatan, ketenangan hati, dan kebahagiaan yang berlimpah. Aku mungkin belum sempurna, tapi aku berjanji akan terus belajar menjadi tempat paling nyaman bagimu untuk pulang.
+
+I love you, hari ini, esok, dan seterusnya.
+                    </p>
+                    <p id="displayLetterClosing" class="font-accent text-base text-rose-200 mt-4 text-right">
+                        Dengan cinta, Suamimu
+                    </p>
+                </div>
+
+                <!-- Polaroid Gallery -->
+                <div class="mb-2 flex items-center justify-between px-1">
+                    <h3 class="text-xs font-semibold uppercase tracking-widest text-pink-200">Galeri Polaroid</h3>
+                    <span class="text-[11px] text-white/50">Geser ke samping →</span>
+                </div>
+
+                <div class="flex gap-4 overflow-x-auto pb-4 pt-2 px-1 snap-x snap-mandatory no-scrollbar">
+                    <div class="polaroid min-w-[195px] snap-center -rotate-2 cursor-pointer" data-polaroid-idx="0">
+                        <div class="w-full h-44 rounded-lg overflow-hidden mb-2.5 bg-gradient-to-br from-purple-900 via-fuchsia-800 to-rose-700 flex items-center justify-center">
+                            <img id="polaroidImg1" src="" alt="Kenangan 1" class="filterable-photo w-full h-full object-cover hidden">
+                            <span id="polaroidPh1" class="font-serif-display text-sm text-rose-100/90 text-center px-2">Awal Cerita</span>
+                        </div>
+                        <p id="polaroidCap1" class="text-xs font-medium tracking-tight text-center leading-snug px-1 text-[#2b1838]">Langkah awal kita berdua</p>
+                    </div>
+                    <div class="polaroid min-w-[195px] snap-center rotate-2 cursor-pointer" data-polaroid-idx="1">
+                        <div class="w-full h-44 rounded-lg overflow-hidden mb-2.5 bg-gradient-to-br from-rose-900 via-pink-800 to-amber-700 flex items-center justify-center">
+                            <img id="polaroidImg2" src="" alt="Kenangan 2" class="filterable-photo w-full h-full object-cover hidden">
+                            <span id="polaroidPh2" class="font-serif-display text-sm text-amber-100/90 text-center px-2">Tawa Bahagia</span>
+                        </div>
+                        <p id="polaroidCap2" class="text-xs font-medium tracking-tight text-center leading-snug px-1 text-[#2b1838]">Tawamu selalu jadi favorit</p>
+                    </div>
+                    <div class="polaroid min-w-[195px] snap-center -rotate-1 cursor-pointer" data-polaroid-idx="2">
+                        <div class="w-full h-44 rounded-lg overflow-hidden mb-2.5 bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-800 flex items-center justify-center">
+                            <img id="polaroidImg3" src="" alt="Kenangan 3" class="filterable-photo w-full h-full object-cover hidden">
+                            <span id="polaroidPh3" class="font-serif-display text-sm text-pink-100/90 text-center px-2">Menua Bersama</span>
+                        </div>
+                        <p id="polaroidCap3" class="text-xs font-medium tracking-tight text-center leading-snug px-1 text-[#2b1838]">Selalu bersama selamanya</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- STAGE 4: PILIH 1 AMPLOP HADIAH -->
+            <section id="stage-4" class="stage px-5 pt-2">
+                <div class="text-center mb-4">
+                    <h2 class="font-serif-display text-3xl font-bold text-rose-100">Pilih 1 Amplop Hadiah</h2>
+                    <p id="envelopeSubtitle" class="text-xs text-white/75 mt-1">
+                        Pilih satu amplop saja. Isi di dalamnya rahasia!
+                    </p>
+                </div>
+
+                <!-- 3 Sealed Envelopes Grid -->
+                <div id="envelopeGrid" class="grid grid-cols-3 gap-2.5 mb-4"></div>
+
+                <!-- Revealed Voucher Display -->
+                <div id="revealedVoucherBox" class="hidden mb-5"></div>
+
+                <!-- Warm Closing Note -->
+                <div class="glass-card-warm rounded-3xl p-5 text-center relative overflow-hidden">
+                    <div class="w-12 h-12 mx-auto rounded-full bg-white/10 flex items-center justify-center text-2xl mb-2.5">
+                        ✨
+                    </div>
+                    <h3 id="displayClosingTitle" class="font-serif-display text-2xl font-bold text-rose-100 mb-1.5">
+                        Selamat Ulang Tahun, Sayang
+                    </h3>
+                    <p id="displayClosingText" class="text-xs text-white/85 leading-relaxed mb-5">
+                        Semoga setiap doa baikmu dikabulkan, sehat selalu, dan kita terus menua bersama dalam penuh cinta dan tawa.
+                    </p>
+                    <button id="replayBtn" class="btn-primary w-full py-3 rounded-2xl text-xs font-semibold text-white">
+                        ↺ Ulangi Momen
+                    </button>
+                </div>
+            </section>
+
+        </main>
+
+        <!-- BOTTOM NAVIGATION BAR -->
+        <nav id="bottomNav" class="absolute bottom-0 inset-x-0 z-30 px-4 pb-4 pt-3 bg-gradient-to-t from-[#13091f] via-[#13091f]/95 to-transparent hidden">
+            <div class="glass-card rounded-2xl px-3 py-2.5 flex items-center justify-between gap-2">
+                <button id="prevStageBtn" class="px-3.5 py-2 rounded-xl text-xs font-medium text-white/80 hover:bg-white/10 active:scale-95 transition">
+                    ← Kembali
+                </button>
+
+                <div id="progressDots" class="flex items-center gap-1.5">
+                    <span class="dot w-2 h-2 rounded-full bg-white/30 transition-all"></span>
+                    <span class="dot w-2 h-2 rounded-full bg-white/30 transition-all"></span>
+                    <span class="dot w-2 h-2 rounded-full bg-white/30 transition-all"></span>
+                    <span class="dot w-2 h-2 rounded-full bg-white/30 transition-all"></span>
+                </div>
+
+                <button id="nextStageBtn" class="px-4 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-amber-400 text-xs font-semibold text-white shadow-md active:scale-95 transition">
+                    Lanjut →
+                </button>
+            </div>
+        </nav>
+
+        <!-- SETTINGS / MODE EDIT MODAL -->
+        <div id="settingsModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 backdrop-blur-sm p-3 sm:p-4">
+            <div class="w-full max-w-md max-h-[90dvh] flex flex-col glass-card bg-[#1b0d2c]/95 rounded-3xl border border-pink-300/25 shadow-2xl overflow-hidden">
+                <!-- Header -->
+                <div class="flex items-center justify-between px-5 pt-4 pb-3 border-b border-white/10">
+                    <div>
+                        <h3 class="font-serif-display text-xl font-bold text-rose-100">Pengaturan & Mode Edit</h3>
+                        <p class="text-[11px] text-white/60">Semua kustomisasi teks, foto, filter & musik YouTube.</p>
+                    </div>
+                    <button id="closeSettingsBtn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white/80">✕</button>
+                </div>
+
+                <!-- Tabs -->
+                <div class="flex items-center gap-1.5 px-4 py-2.5 border-b border-white/10 overflow-x-auto no-scrollbar shrink-0">
+                    <button data-tab="tab-umum" class="edit-tab active inline-flex items-center justify-center h-8 px-3 rounded-xl border border-white/10 text-[11px] font-medium leading-none whitespace-nowrap shrink-0 transition">Umum & Musik</button>
+                    <button data-tab="tab-teks" class="edit-tab inline-flex items-center justify-center h-8 px-3 rounded-xl border border-white/10 text-[11px] font-medium leading-none text-white/70 whitespace-nowrap shrink-0 transition">Teks Momen</button>
+                    <button data-tab="tab-foto" class="edit-tab inline-flex items-center justify-center h-8 px-3 rounded-xl border border-white/10 text-[11px] font-medium leading-none text-white/70 whitespace-nowrap shrink-0 transition">Foto & Filter</button>
+                    <button data-tab="tab-amplop" class="edit-tab inline-flex items-center justify-center h-8 px-3 rounded-xl border border-white/10 text-[11px] font-medium leading-none text-white/70 whitespace-nowrap shrink-0 transition">3 Amplop Hadiah</button>
+                </div>
+
+                <!-- Content -->
+                <div class="modal-scroll flex-1 overflow-y-auto px-5 py-4 space-y-3 text-xs">
+
+                    <!-- TAB 1: UMUM & MUSIK YOUTUBE -->
+                    <div id="tab-umum" class="edit-tab-panel space-y-3">
+                        <div class="grid grid-cols-2 gap-2">
+                            <div>
+                                <label class="block text-pink-200 mb-1">Nama Penerima</label>
+                                <input id="cfgRecipient" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-pink-200 mb-1">Nama Pengirim</label>
+                                <input id="cfgSender" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-200 mb-1">Judul Pembuka (Hero)</label>
+                            <input id="cfgHeroTitle" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 mb-1">Subjudul Pembuka</label>
+                            <textarea id="cfgHeroSubtitle" rows="2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-200 mb-1">No. WA untuk Klaim Hadiah (Opsional, 628xxx)</label>
+                            <input id="cfgWa" type="text" placeholder="Kosongkan jika pakai Apps Script" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-200 mb-1">Template Pesan WA Otomatis</label>
+                            <textarea id="cfgWaMessage" rows="2" placeholder="Hai sayang! Aku pilih Amplop {amplop} dan dapat hadiah: *{hadiah}* 🎉" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white text-[11px] focus:outline-none focus:border-pink-400"></textarea>
+                            <p class="text-[10px] text-white/55 mt-1">Gunakan <span class="text-amber-200">{amplop}</span> untuk nomor amplop & <span class="text-amber-200">{hadiah}</span> untuk judul hadiah.</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-pink-200 mb-1">URL Google Apps Script (Kirim Diam-diam)</label>
+                            <input id="cfgScriptUrl" type="text" placeholder="https://script.google.com/macros/s/xxx/exec" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white text-[11px] focus:outline-none focus:border-pink-400">
+                            <p class="text-[10px] text-white/55 mt-1">Jika diisi, pilihan amplop langsung dikirim ke Google Sheets & Email secara diam-diam tanpa membuka WhatsApp.</p>
+                        </div>
+
+                        <!-- YouTube Link Input -->
+                        <div class="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-300/30 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <label class="text-amber-200 font-semibold leading-none">🎵 Link Musik YouTube</label>
+                                <span id="ytParseBadge" class="inline-flex items-center justify-center h-5 text-[10px] px-2 rounded-full bg-white/10 text-white/60 leading-none shrink-0">Melodi Bawaan</span>
+                            </div>
+                            <input id="cfgYoutube" type="text" placeholder="Tempel link youtube.com, youtu.be, shorts, atau music.youtube.com" class="w-full rounded-xl bg-black/40 border border-white/15 px-3 py-2 text-white text-[11px] focus:outline-none focus:border-amber-300">
+                            <div class="flex items-center justify-between gap-2">
+                                <span class="text-[10px] text-white/60 leading-snug">Kosongkan untuk memakai melodi lembut bawaan.</span>
+                                <button id="testYtBtn" type="button" class="inline-flex items-center justify-center h-7 px-3 rounded-lg bg-amber-400/20 border border-amber-300/40 text-[10px] font-semibold leading-none text-amber-200 hover:bg-amber-400/30 shrink-0">
+                                    ▶ Tes Putar
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: TEKS MOMEN -->
+                    <div id="tab-teks" class="edit-tab-panel space-y-3 hidden">
+                        <div>
+                            <label class="block text-pink-200 mb-1">Pesan Rahasia Kue (Stage 1)</label>
+                            <textarea id="cfgCakeSecret" rows="2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 mb-1">Judul Kaca Berembun (Stage 2)</label>
+                            <input id="cfgFogTitle" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                        </div>
+                        <div>
+                            <label class="block text-pink-200 mb-1">Isi Pesan Kaca Berembun</label>
+                            <textarea id="cfgFogText" rows="2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 space-y-2.5">
+                            <div>
+                                <label class="block text-amber-200 mb-1">Judul Surat Cinta (Stage 3)</label>
+                                <input id="cfgLetterTitle" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-amber-200 mb-1">Salam Pembuka Surat</label>
+                                <input id="cfgLetterSalutation" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-amber-200 mb-1">Isi Surat Cinta</label>
+                                <textarea id="cfgLetterBody" rows="5" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-amber-200 mb-1">Penutup Surat</label>
+                                <input id="cfgLetterClosing" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                        </div>
+                        <div class="pt-2 border-t border-white/10 space-y-2.5">
+                            <div>
+                                <label class="block text-pink-200 mb-1">Judul Penutup (Stage 4)</label>
+                                <input id="cfgClosingTitle" type="text" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400">
+                            </div>
+                            <div>
+                                <label class="block text-pink-200 mb-1">Pesan Penutup</label>
+                                <textarea id="cfgClosingText" rows="2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-white focus:outline-none focus:border-pink-400"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: FOTO & FILTER PER FOTO -->
+                    <div id="tab-foto" class="edit-tab-panel space-y-3 hidden">
+                        <p class="text-[11px] text-white/65 leading-relaxed px-0.5">
+                            Setiap foto bisa diatur filternya masing-masing.
+                        </p>
+
+                        <!-- Photo Fog -->
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg overflow-hidden bg-gradient-to-br from-fuchsia-600 via-pink-500 to-amber-400 shrink-0 border border-white/15">
+                                        <img id="prevImgFog" src="" alt="" class="w-full h-full object-cover hidden">
+                                    </div>
+                                    <span class="font-semibold text-pink-200 truncate">Foto Kaca Berembun</span>
+                                </div>
+                                <label class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-pink-500/25 border border-pink-400/40 text-[10px] font-semibold leading-none text-pink-100 cursor-pointer shrink-0">
+                                    Upload File
+                                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="cfgPhotoFog" data-preview="prevImgFog">
+                                </label>
+                            </div>
+                            <input id="cfgPhotoFog" type="text" placeholder="Atau tempel URL foto https://..." class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-white">
+                            <div class="space-y-1.5">
+                                <span class="block text-[10px] text-white/60">Filter Foto Ini:</span>
+                                <div id="filterGridFog" class="grid grid-cols-3 gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Polaroid 1 -->
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg overflow-hidden bg-gradient-to-br from-purple-700 via-fuchsia-600 to-rose-500 shrink-0 border border-white/15">
+                                        <img id="prevImg1" src="" alt="" class="w-full h-full object-cover hidden">
+                                    </div>
+                                    <span class="font-semibold text-pink-200 truncate">Polaroid 1</span>
+                                </div>
+                                <label class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-pink-500/25 border border-pink-400/40 text-[10px] font-semibold leading-none text-pink-100 cursor-pointer shrink-0">
+                                    Upload File
+                                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="cfgPhoto1" data-preview="prevImg1">
+                                </label>
+                            </div>
+                            <input id="cfgPhoto1" type="text" placeholder="URL foto Polaroid 1" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-white">
+                            <input id="cfgCap1" type="text" placeholder="Caption Polaroid 1" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-amber-100">
+                            <div class="space-y-1.5">
+                                <span class="block text-[10px] text-white/60">Filter Foto Ini:</span>
+                                <div id="filterGrid1" class="grid grid-cols-3 gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Polaroid 2 -->
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg overflow-hidden bg-gradient-to-br from-rose-700 via-pink-600 to-amber-500 shrink-0 border border-white/15">
+                                        <img id="prevImg2" src="" alt="" class="w-full h-full object-cover hidden">
+                                    </div>
+                                    <span class="font-semibold text-pink-200 truncate">Polaroid 2</span>
+                                </div>
+                                <label class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-pink-500/25 border border-pink-400/40 text-[10px] font-semibold leading-none text-pink-100 cursor-pointer shrink-0">
+                                    Upload File
+                                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="cfgPhoto2" data-preview="prevImg2">
+                                </label>
+                            </div>
+                            <input id="cfgPhoto2" type="text" placeholder="URL foto Polaroid 2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-white">
+                            <input id="cfgCap2" type="text" placeholder="Caption Polaroid 2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-amber-100">
+                            <div class="space-y-1.5">
+                                <span class="block text-[10px] text-white/60">Filter Foto Ini:</span>
+                                <div id="filterGrid2" class="grid grid-cols-3 gap-1.5"></div>
+                            </div>
+                        </div>
+
+                        <!-- Polaroid 3 -->
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2.5">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2 min-w-0">
+                                    <div class="w-9 h-9 rounded-lg overflow-hidden bg-gradient-to-br from-indigo-700 via-purple-600 to-pink-600 shrink-0 border border-white/15">
+                                        <img id="prevImg3" src="" alt="" class="w-full h-full object-cover hidden">
+                                    </div>
+                                    <span class="font-semibold text-pink-200 truncate">Polaroid 3</span>
+                                </div>
+                                <label class="inline-flex items-center justify-center h-7 px-2.5 rounded-lg bg-pink-500/25 border border-pink-400/40 text-[10px] font-semibold leading-none text-pink-100 cursor-pointer shrink-0">
+                                    Upload File
+                                    <input type="file" accept="image/*" class="hidden photo-upload-input" data-target="cfgPhoto3" data-preview="prevImg3">
+                                </label>
+                            </div>
+                            <input id="cfgPhoto3" type="text" placeholder="URL foto Polaroid 3" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-white">
+                            <input id="cfgCap3" type="text" placeholder="Caption Polaroid 3" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-2 text-[11px] text-amber-100">
+                            <div class="space-y-1.5">
+                                <span class="block text-[10px] text-white/60">Filter Foto Ini:</span>
+                                <div id="filterGrid3" class="grid grid-cols-3 gap-1.5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: 3 AMPLOP HADIAH -->
+                    <div id="tab-amplop" class="edit-tab-panel space-y-3 hidden">
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <label class="block text-pink-200 font-semibold">Isi Amplop 1</label>
+                            <input id="cfgVTitle1" type="text" placeholder="Judul hadiah 1" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-white">
+                            <input id="cfgVDesc1" type="text" placeholder="Deskripsi hadiah 1" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-[11px] text-white/85">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <label class="block text-pink-200 font-semibold">Isi Amplop 2</label>
+                            <input id="cfgVTitle2" type="text" placeholder="Judul hadiah 2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-white">
+                            <input id="cfgVDesc2" type="text" placeholder="Deskripsi hadiah 2" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-[11px] text-white/85">
+                        </div>
+                        <div class="p-3 rounded-2xl bg-white/5 border border-white/10 space-y-2">
+                            <label class="block text-pink-200 font-semibold">Isi Amplop 3</label>
+                            <input id="cfgVTitle3" type="text" placeholder="Judul hadiah 3" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-white">
+                            <input id="cfgVDesc3" type="text" placeholder="Deskripsi hadiah 3" class="w-full rounded-xl bg-black/35 border border-white/15 px-3 py-1.5 text-[11px] text-white/85">
+                        </div>
+                        <button id="resetEnvelopeBtn" type="button" class="w-full py-2.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-semibold text-amber-200 hover:bg-white/15">
+                            ↺ Reset Pilihan Amplop (Coba Pilih Lagi)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="px-5 py-3.5 border-t border-white/10 flex items-center gap-2 shrink-0 bg-[#160a24]/95">
+                    <button id="copyShareLinkBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-white/10 border border-white/15 text-[11px] font-semibold text-pink-100 hover:bg-white/15 active:scale-95 transition">
+                        🔗 Salin Link Bagikan
+                    </button>
+                    <button id="saveConfigBtn" type="button" class="flex-1 btn-primary py-2.5 rounded-xl text-[11px] font-semibold text-white">
+                        Simpan Perubahan
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- LIGHTBOX MODAL (PREVIEW FOTO BESAR) -->
+        <div id="lightboxModal" class="fixed inset-0 z-[55] hidden items-center justify-center bg-black/85 backdrop-blur-md p-5">
+            <button id="closeLightboxBtn" aria-label="Tutup foto" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white flex items-center justify-center text-lg transition active:scale-95">✕</button>
+            <div class="max-w-sm w-full flex flex-col items-center">
+                <div id="lightboxFrame" class="w-full rounded-2xl overflow-hidden bg-[#1a0d2a] border border-white/15 shadow-2xl">
+                    <img id="lightboxImg" src="" alt="Preview Foto" class="w-full max-h-[70dvh] object-contain bg-black">
+                    <div id="lightboxPlaceholder" class="hidden w-full h-72 flex-col items-center justify-center text-center p-6">
+                        <span id="lightboxPhText" class="font-serif-display text-2xl text-rose-100"></span>
+                        <span class="text-xs text-white/60 mt-2">Tambahkan foto di menu Pengaturan → Foto & Filter</span>
+                    </div>
+                </div>
+                <p id="lightboxCaption" class="font-accent text-base text-rose-100 text-center mt-3.5 px-2 leading-relaxed"></p>
+            </div>
+        </div>
+
+        <!-- TOAST -->
+        <div id="toastEl" class="fixed top-5 left-1/2 -translate-x-1/2 z-[60] px-4 py-2.5 rounded-full glass-card bg-[#2a1542]/95 border border-pink-300/40 text-xs font-medium text-white shadow-xl opacity-0 pointer-events-none transition-all duration-300 whitespace-nowrap">
+            Notifikasi
+        </div>
+    </div>
+
+    <script>
+        /* ==========================================
+           CONSTANTS & DEFAULT CONFIG
+           ========================================== */
+        const STORAGE_KEY = "ultah_hani_config_v2";
+        const ENVELOPE_KEY = "ultah_hani_envelope_choice_v2";
+
+        const PHOTO_FILTERS = [
+            { id: "original", name: "Original", cls: "filter-original" },
+            { id: "warm", name: "Warm Vintage", cls: "filter-warm" },
+            { id: "noir", name: "Noir B&W", cls: "filter-noir" },
+            { id: "rose", name: "Soft Rose", cls: "filter-rose" },
+            { id: "golden", name: "Golden Hour", cls: "filter-golden" },
+            { id: "fade", name: "Film Fade", cls: "filter-fade" }
+        ];
+
+        const DEFAULT_CONFIG = {
+            recipient: "Hani Tercinta",
+            sender: "Suamimu",
+            heroTitle: "Untuk Hani Tercinta",
+            heroSubtitle: "Sebuah kejutan kecil yang disiapkan khusus untuk merayakan hari lahirmu. Pastikan suaranya aktif ya.",
+            cakeSecret: "Semoga setiap langkahmu selalu diberkahi kebahagiaan dan cinta yang tak pernah habis.",
+            fogTitle: "Terima kasih sudah ada...",
+            fogText: "Di antara semua kesibukan dan lelahnya hari, pulang ke pelukanmu selalu menjadi bagian terbaik dalam hidupku.",
+            letterTitle: "Surat Untukmu",
+            letterSalutation: "Selamat ulang tahun, Hani Tercinta.",
+            letterBody: "Terima kasih sudah menjadi istri sekaligus teman hidup terbaik. Terima kasih untuk setiap sabar, senyum, dan perhatian kecil yang selalu menghangatkan rumah kita.\n\nDi usiamu yang baru ini, aku selalu berdoa semoga kamu senantiasa diberikan kesehatan, ketenangan hati, dan kebahagiaan yang berlimpah. Aku mungkin belum sempurna, tapi aku berjanji akan terus belajar menjadi tempat paling nyaman bagimu untuk pulang.\n\nI love you, hari ini, esok, dan seterusnya.",
+            letterClosing: "Dengan cinta, Suamimu",
+            closingTitle: "Selamat Ulang Tahun, Sayang",
+            closingText: "Semoga setiap doa baikmu dikabulkan, sehat selalu, dan kita terus menua bersama dalam penuh cinta dan tawa.",
+            photoFog: "",
+            photos: ["", "", ""],
+            captions: [
+                "Langkah awal kita berdua",
+                "Tawamu selalu jadi favorit",
+                "Selalu bersama selamanya"
+            ],
+            filterFog: "original",
+            photoFilters: ["original", "original", "original"],
+            vouchers: [
+                { title: "Bebas Masak Seharian", desc: "Hari ini kamu santai saja, biar urusan makan aku yang bereskan." },
+                { title: "Me Time & Kopi / Salon", desc: "Waktu khusus untuk kamu sendiri tanpa terburu-buru." },
+                { title: "Dinner Romantis Berdua", desc: "Makan malam berdua menikmati momen spesial ulang tahunmu." }
+            ],
+            waNumber: "",
+            waMessage: "Hai sayang! Aku pilih Amplop {amplop} dan dapat hadiah: *{hadiah}* 🎉",
+            scriptUrl: "https://script.google.com/macros/s/AKfycbxN19xnr6Z4q9szelt5TwbwRxF1Ky8q6FFqXqehe2gMMDj5AkNtB109qx8Q0Qh4NcBu/exec",
+            youtubeUrl: ""
+        };
+
+        let appConfig = loadInitialConfig();
+        let tempFilterFog = appConfig.filterFog || "original";
+        let tempPhotoFilters = [...(appConfig.photoFilters || ["original", "original", "original"])];
+        let currentStage = 0;
+        let candleBlown = false;
+        let cakeOpened = false;
+        let fogInitialized = false;
+        let fogCleared = false;
+        let isDrawingFog = false;
+
+        // Audio State
+        let isPlayingMusic = false;
+        let audioCtx = null;
+        let synthInterval = null;
+        let activeYtId = null;
+
+        /* ==========================================
+           HELPERS: CONFIG, STORAGE & TOAST
+           ========================================== */
+        function loadInitialConfig() {
+            let base = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+            try {
+                const saved = localStorage.getItem(STORAGE_KEY);
+                if (saved) {
+                    const parsed = JSON.parse(saved);
+                    base = mergeConfig(base, parsed);
+                }
+            } catch (e) {}
+
+            // Allow URL ?data= override for sharing without backend
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const encoded = params.get("data");
+                if (encoded) {
+                    const jsonStr = decodeURIComponent(escape(atob(encoded)));
+                    const parsed = JSON.parse(jsonStr);
+                    base = mergeConfig(base, parsed);
+                }
+            } catch (e) {}
+
+            return base;
+        }
+
+        function mergeConfig(base, incoming) {
+            return {
+                ...base,
+                ...incoming,
+                photos: Array.isArray(incoming.photos) ? [incoming.photos[0] || "", incoming.photos[1] || "", incoming.photos[2] || ""] : base.photos,
+                captions: Array.isArray(incoming.captions) ? [incoming.captions[0] || "", incoming.captions[1] || "", incoming.captions[2] || ""] : base.captions,
+                photoFilters: Array.isArray(incoming.photoFilters) ? [incoming.photoFilters[0] || "original", incoming.photoFilters[1] || "original", incoming.photoFilters[2] || "original"] : base.photoFilters,
+                vouchers: Array.isArray(incoming.vouchers) && incoming.vouchers.length === 3 ? incoming.vouchers : base.vouchers
+            };
+        }
+
+        function saveConfigToStorage() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appConfig));
+            } catch (e) {
+                showToast("Penyimpanan penuh! Gunakan ukuran foto lebih kecil atau URL.");
+            }
+        }
+
+        let toastTimer = null;
+        function showToast(msg) {
+            const el = document.getElementById("toastEl");
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove("opacity-0", "pointer-events-none");
+            el.classList.add("opacity-100");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                el.classList.remove("opacity-100");
+                el.classList.add("opacity-0", "pointer-events-none");
+            }, 2600);
+        }
+
+        function getFilterClass(filterId) {
+            const found = PHOTO_FILTERS.find(f => f.id === filterId);
+            return found ? found.cls : "filter-original";
+        }
+
+        /* ==========================================
+           RENDER CONFIG TO UI
+           ========================================== */
+        function applyConfigToUI() {
+            document.title = appConfig.recipient ? `Untuk ${appConfig.recipient}` : "Untukmu";
+            document.getElementById("displayHeroTitle").textContent = appConfig.heroTitle || DEFAULT_CONFIG.heroTitle;
+            document.getElementById("displayHeroSubtitle").textContent = appConfig.heroSubtitle || DEFAULT_CONFIG.heroSubtitle;
+            document.getElementById("displaySenderHero").textContent = appConfig.sender || DEFAULT_CONFIG.sender;
+
+            document.getElementById("displayCakeSecret").textContent = appConfig.cakeSecret || DEFAULT_CONFIG.cakeSecret;
+            document.getElementById("displayFogTitle").textContent = appConfig.fogTitle || DEFAULT_CONFIG.fogTitle;
+            document.getElementById("displayFogText").textContent = appConfig.fogText || DEFAULT_CONFIG.fogText;
+
+            document.getElementById("displayLetterTitle").textContent = appConfig.letterTitle || DEFAULT_CONFIG.letterTitle;
+            document.getElementById("displayLetterSalutation").textContent = appConfig.letterSalutation || DEFAULT_CONFIG.letterSalutation;
+            document.getElementById("displayLetterBody").textContent = appConfig.letterBody || DEFAULT_CONFIG.letterBody;
+            document.getElementById("displayLetterClosing").textContent = appConfig.letterClosing || DEFAULT_CONFIG.letterClosing;
+
+            document.getElementById("displayClosingTitle").textContent = appConfig.closingTitle || DEFAULT_CONFIG.closingTitle;
+            document.getElementById("displayClosingText").textContent = appConfig.closingText || DEFAULT_CONFIG.closingText;
+
+            // Fog Photo
+            const fogImg = document.getElementById("scratchPhoto");
+            const fogPh = document.getElementById("scratchPhotoPlaceholder");
+            fogImg.className = `filterable-photo w-full h-full object-cover ${getFilterClass(appConfig.filterFog)}`;
+            if (appConfig.photoFog && appConfig.photoFog.trim()) {
+                fogImg.src = appConfig.photoFog.trim();
+                fogImg.classList.remove("hidden");
+                fogPh.classList.add("hidden");
+            } else {
+                fogImg.classList.add("hidden");
+                fogPh.classList.remove("hidden");
+            }
+
+            // Polaroids
+            for (let i = 0; i < 3; i++) {
+                const imgEl = document.getElementById(`polaroidImg${i + 1}`);
+                const phEl = document.getElementById(`polaroidPh${i + 1}`);
+                const capEl = document.getElementById(`polaroidCap${i + 1}`);
+                const filterCls = getFilterClass((appConfig.photoFilters && appConfig.photoFilters[i]) || "original");
+                imgEl.className = `filterable-photo w-full h-full object-cover ${filterCls}`;
+                if (appConfig.photos[i] && appConfig.photos[i].trim()) {
+                    imgEl.src = appConfig.photos[i].trim();
+                    imgEl.classList.remove("hidden");
+                    phEl.classList.add("hidden");
+                } else {
+                    imgEl.classList.add("hidden");
+                    phEl.classList.remove("hidden");
+                }
+                capEl.textContent = appConfig.captions[i] || DEFAULT_CONFIG.captions[i];
+            }
+
+            renderEnvelopes();
+        }
+
+        /* ==========================================
+           STAGE NAVIGATION
+           ========================================== */
+        const STAGE_LABELS = [
+            "",
+            "1 / 4 · Tiup Lilin",
+            "2 / 4 · Kaca Berembun",
+            "3 / 4 · Surat & Galeri",
+            "4 / 4 · Amplop Hadiah"
+        ];
+
+        function goToStage(idx) {
+            currentStage = Math.max(0, Math.min(4, idx));
+            document.querySelectorAll(".stage").forEach((el, i) => {
+                if (i === currentStage) {
+                    el.classList.add("active");
+                    el.scrollTop = 0;
+                } else {
+                    el.classList.remove("active");
+                }
+            });
+
+            const bottomNav = document.getElementById("bottomNav");
+            const badge = document.getElementById("stageBadge");
+            const nextBtn = document.getElementById("nextStageBtn");
+
+            if (currentStage === 0) {
+                bottomNav.classList.add("hidden");
+                badge.classList.add("hidden");
+            } else {
+                bottomNav.classList.remove("hidden");
+                badge.classList.remove("hidden");
+                badge.textContent = STAGE_LABELS[currentStage];
+                nextBtn.classList.toggle("invisible", currentStage === 4);
+            }
+
+            document.querySelectorAll("#progressDots .dot").forEach((dot, i) => {
+                if (i + 1 === currentStage) {
+                    dot.classList.add("w-6", "bg-gradient-to-r", "from-pink-400", "to-amber-300");
+                    dot.classList.remove("w-2", "bg-white/30");
+                } else {
+                    dot.classList.remove("w-6", "bg-gradient-to-r", "from-pink-400", "to-amber-300");
+                    dot.classList.add("w-2", "bg-white/30");
+                }
+            });
+
+            if (currentStage === 2 && !fogInitialized) {
+                setTimeout(initFogCanvas, 120);
+            }
+        }
+
+        /* ==========================================
+           MUSIC: YOUTUBE EMBED + WEB AUDIO FALLBACK
+           ========================================== */
+        function extractYouTubeId(url) {
+            if (!url) return null;
+            const trimmed = url.trim();
+            const patterns = [
+                /(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/|music\.youtube\.com\/watch\?v=)([a-zA-Z0-9_-]{11})/,
+                /^([a-zA-Z0-9_-]{11})$/
+            ];
+            for (const p of patterns) {
+                const m = trimmed.match(p);
+                if (m && m[1]) return m[1];
+            }
+            return null;
+        }
+
+        function updateAudioIcons() {
+            document.getElementById("audioOnIcon").classList.toggle("hidden", !isPlayingMusic);
+            document.getElementById("audioOffIcon").classList.toggle("hidden", isPlayingMusic);
+        }
+
+        function startSynthMelody() {
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                if (audioCtx.state === "suspended") audioCtx.resume();
+                const notes = [261.63, 329.63, 392.0, 493.88, 392.0, 329.63, 293.66, 349.23, 440.0, 523.25];
+                let idx = 0;
+                clearInterval(synthInterval);
+                const playNote = () => {
+                    if (!isPlayingMusic) return;
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = "sine";
+                    osc.frequency.setValueAtTime(notes[idx % notes.length], audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.04, audioCtx.currentTime + 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 1.35);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 1.4);
+                    idx++;
+                };
+                playNote();
+                synthInterval = setInterval(playNote, 900);
+            } catch (e) {}
+        }
+
+        function stopSynthMelody() {
+            clearInterval(synthInterval);
+            synthInterval = null;
+        }
+
+        function startMusic(forceYtUrl) {
+            const ytUrl = typeof forceYtUrl === "string" ? forceYtUrl : appConfig.youtubeUrl;
+            const ytId = extractYouTubeId(ytUrl);
+            isPlayingMusic = true;
+            updateAudioIcons();
+
+            if (ytId) {
+                stopSynthMelody();
+                activeYtId = ytId;
+                const container = document.getElementById("youtubeContainer");
+                const frame = document.getElementById("youtubeFrame");
+                frame.src = `https://www.youtube.com/embed/${ytId}?autoplay=1&loop=1&playlist=${ytId}&rel=0`;
+                container.classList.remove("hidden");
+            } else {
+                activeYtId = null;
+                document.getElementById("youtubeContainer").classList.add("hidden");
+                document.getElementById("youtubeFrame").src = "";
+                startSynthMelody();
+            }
+        }
+
+        function stopMusic() {
+            isPlayingMusic = false;
+            updateAudioIcons();
+            stopSynthMelody();
+            document.getElementById("youtubeContainer").classList.add("hidden");
+            document.getElementById("youtubeFrame").src = "";
+        }
+
+        /* ==========================================
+           STAGE 1: TIUP LILIN & POTONG KUE
+           ========================================== */
+        function blowCandle() {
+            if (candleBlown) return;
+            candleBlown = true;
+            document.getElementById("flameEl").style.opacity = "0";
+            document.getElementById("blowCandleBtn").classList.add("hidden");
+            document.getElementById("cutSliderContainer").classList.remove("hidden");
+            document.getElementById("cakeInstruction").textContent = "Sekarang geser slider di bawah untuk memotong kue rahasianya.";
+
+            const smokeBox = document.getElementById("smokeContainer");
+            smokeBox.innerHTML = "";
+            for (let i = 0; i < 4; i++) {
+                const puff = document.createElement("div");
+                puff.className = "w-3 h-3 rounded-full bg-white/60 smoke-puff";
+                puff.style.animationDelay = `${i * 0.15}s`;
+                smokeBox.appendChild(puff);
+            }
+            burstConfetti(45);
+        }
+
+        function updateCakeCut(val) {
+            const p = Number(val) / 100;
+            const left = document.getElementById("cakeLeft");
+            const right = document.getElementById("cakeRight");
+            const candle = document.getElementById("candleArea");
+            const secret = document.getElementById("cakeSecret");
+            const banner = document.getElementById("cakeUnlockedBanner");
+
+            const offset = p * 125;
+            const rot = p * 14;
+            const cakeOpacity = Math.max(0, 1 - p * 1.15);
+            left.style.transform = `translateX(-${offset}px) rotate(-${rot}deg)`;
+            right.style.transform = `translateX(${offset}px) rotate(${rot}deg)`;
+            left.style.opacity = String(cakeOpacity);
+            right.style.opacity = String(cakeOpacity);
+            candle.style.opacity = String(Math.max(0, 1 - p * 2.5));
+
+            if (p >= 0.45) {
+                secret.style.opacity = String(Math.min(1, (p - 0.4) * 2.2));
+                secret.style.transform = `scale(${0.92 + Math.min(1, (p - 0.4) * 2) * 0.08})`;
+            } else {
+                secret.style.opacity = "0";
+            }
+
+            if (p >= 0.9 && !cakeOpened) {
+                cakeOpened = true;
+                banner.classList.remove("hidden");
+                burstConfetti(60);
+            }
+        }
+
+        /* ==========================================
+           STAGE 2: KACA BEREMBUN (100% OPAQUE)
+           ========================================== */
+        function initFogCanvas() {
+            const canvas = document.getElementById("fogCanvas");
+            if (!canvas) return;
+            const rect = canvas.getBoundingClientRect();
+            if (rect.width === 0 || rect.height === 0) return;
+
+            const dpr = window.devicePixelRatio || 1;
+            canvas.width = Math.round(rect.width * dpr);
+            canvas.height = Math.round(rect.height * dpr);
+            const ctx = canvas.getContext("2d");
+            ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            // 100% OPAQUE frosted glass layer (tidak tembus pandang sebelum diusap)
+            const grad = ctx.createLinearGradient(0, 0, rect.width, rect.height);
+            grad.addColorStop(0, "#3b2352");
+            grad.addColorStop(0.5, "#4c3266");
+            grad.addColorStop(1, "#2f1b42");
+            ctx.globalCompositeOperation = "source-over";
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, rect.width, rect.height);
+
+            // Subtle frost speckles / condensation
+            for (let i = 0; i < 480; i++) {
+                const x = Math.random() * rect.width;
+                const y = Math.random() * rect.height;
+                const r = Math.random() * 2.4 + 0.4;
+                ctx.fillStyle = `rgba(255, 255, 255, ${Math.random() * 0.16 + 0.04})`;
+                ctx.beginPath();
+                ctx.arc(x, y, r, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            // Friendly hint text drawn directly on frost
+            ctx.fillStyle = "rgba(255, 240, 248, 0.9)";
+            ctx.font = "600 16px Outfit, sans-serif";
+            ctx.textAlign = "center";
+            ctx.fillText("Usap embunnya di sini ✨", rect.width / 2, rect.height / 2 - 4);
+            ctx.fillStyle = "rgba(253, 230, 138, 0.85)";
+            ctx.font = "400 12px Outfit, sans-serif";
+            ctx.fillText("Geser jarimu perlahan", rect.width / 2, rect.height / 2 + 18);
+
+            canvas.style.opacity = "1";
+            canvas.style.pointerEvents = "auto";
+            fogCleared = false;
+            fogInitialized = true;
+            document.getElementById("scratchPercent").textContent = "Embun dibersihkan: 0%";
+        }
+
+        function scratchAt(clientX, clientY) {
+            if (fogCleared) return;
+            const canvas = document.getElementById("fogCanvas");
+            const rect = canvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+            const ctx = canvas.getContext("2d");
+
+            ctx.globalCompositeOperation = "destination-out";
+            const rad = ctx.createRadialGradient(x, y, 8, x, y, 36);
+            rad.addColorStop(0, "rgba(0,0,0,1)");
+            rad.addColorStop(1, "rgba(0,0,0,0)");
+            ctx.fillStyle = rad;
+            ctx.beginPath();
+            ctx.arc(x, y, 36, 0, Math.PI * 2);
+            ctx.fill();
+
+            updateScratchPercent();
+        }
+
+        let checkPercentTimeout = null;
+        function updateScratchPercent() {
+            if (checkPercentTimeout) return;
+            checkPercentTimeout = setTimeout(() => {
+                checkPercentTimeout = null;
+                const canvas = document.getElementById("fogCanvas");
+                const ctx = canvas.getContext("2d");
+                const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
+                let transparent = 0;
+                let total = 0;
+                for (let i = 3; i < imgData.length; i += 64) {
+                    total++;
+                    if (imgData[i] < 120) transparent++;
+                }
+                const pct = Math.min(100, Math.round((transparent / total) * 100));
+                document.getElementById("scratchPercent").textContent = `Embun dibersihkan: ${pct}%`;
+                if (pct >= 62 && !fogCleared) {
+                    clearFogAll();
+                }
+            }, 90);
+        }
+
+        function clearFogAll() {
+            fogCleared = true;
+            const canvas = document.getElementById("fogCanvas");
+            canvas.style.opacity = "0";
+            canvas.style.pointerEvents = "none";
+            document.getElementById("scratchPercent").textContent = "Embun dibersihkan: 100%";
+            burstConfetti(40);
+        }
+
+        /* ==========================================
+           STAGE 4: 3 AMPLOP HADIAH (1 CHOICE ONLY)
+           ========================================== */
+        function getChosenEnvelope() {
+            try {
+                const raw = localStorage.getItem(ENVELOPE_KEY);
+                if (raw === null) return null;
+                const num = parseInt(raw, 10);
+                return Number.isNaN(num) ? null : num;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function setChosenEnvelope(idx) {
+            try {
+                localStorage.setItem(ENVELOPE_KEY, String(idx));
+            } catch (e) {}
+        }
+
+        function renderEnvelopes() {
+            const grid = document.getElementById("envelopeGrid");
+            const revealedBox = document.getElementById("revealedVoucherBox");
+            const sub = document.getElementById("envelopeSubtitle");
+            if (!grid || !revealedBox) return;
+
+            const chosenEnvelope = getChosenEnvelope();
+            const hasSelection = chosenEnvelope !== null;
+            sub.textContent = hasSelection
+                ? "Kamu sudah memilih 1 amplop. Semoga kamu suka hadiahnya!"
+                : "Pilih satu amplop saja. Isi di dalamnya rahasia!";
+
+            grid.innerHTML = "";
+            [0, 1, 2].forEach((idx) => {
+                const isSelected = chosenEnvelope === idx;
+                const isLocked = hasSelection && !isSelected;
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `envelope-card rounded-2xl p-3 flex flex-col items-center justify-center text-center border transition min-h-[112px] ${
+                    isSelected
+                        ? "opened bg-gradient-to-br from-amber-400/25 to-pink-500/20 border-amber-300/60 shadow-[0_0_24px_rgba(251,191,36,0.3)]"
+                        : isLocked
+                            ? "locked bg-white/5 border-white/10"
+                            : "glass-card-warm border-pink-300/35 cursor-pointer"
+                }`;
+                btn.innerHTML = `
+                    <span class="text-3xl mb-1.5">${isSelected ? "💌" : "✉️"}</span>
+                    <span class="text-[11px] font-semibold ${isSelected ? "text-amber-200" : "text-rose-100"}">Amplop ${idx + 1}</span>
+                    <span class="text-[9px] mt-0.5 ${isSelected ? "text-emerald-300" : isLocked ? "text-white/40" : "text-pink-200/80"}">
+                        ${isSelected ? "Terbuka" : isLocked ? "Terkunci" : "Ketuk buka"}
+                    </span>
+                `;
+
+                if (!hasSelection) {
+                    btn.addEventListener("click", () => {
+                        setChosenEnvelope(idx);
+                        burstConfetti(75);
+                        renderEnvelopes();
+
+                        const v = appConfig.vouchers[idx] || DEFAULT_CONFIG.vouchers[idx];
+                        const scriptUrl = (appConfig.scriptUrl || "").trim();
+                        const cleanWa = (appConfig.waNumber || "").replace(/\D/g, "");
+
+                        if (scriptUrl) {
+                            // Kirim diam-diam ke Google Sheets & Email tanpa membuka WhatsApp
+                            try {
+                                fetch(scriptUrl, {
+                                    method: "POST",
+                                    mode: "no-cors",
+                                    headers: { "Content-Type": "text/plain;charset=utf-8" },
+                                    body: JSON.stringify({
+                                        waktu: new Date().toLocaleString("id-ID"),
+                                        penerima: appConfig.recipient,
+                                        pengirim: appConfig.sender,
+                                        amplop: idx + 1,
+                                        hadiah: v.title,
+                                        deskripsi: v.desc
+                                    })
+                                }).catch(() => {});
+                            } catch (err) {}
+                            showToast(`Amplop ${idx + 1} terbuka! 🎉`);
+                        } else if (cleanWa.length >= 8) {
+                            const template = (appConfig.waMessage && appConfig.waMessage.trim())
+                                ? appConfig.waMessage.trim()
+                                : DEFAULT_CONFIG.waMessage;
+                            const text = template
+                                .replace(/\{amplop\}/gi, String(idx + 1))
+                                .replace(/\{hadiah\}/gi, v.title);
+                            showToast(`Amplop ${idx + 1} terbuka! Membuka WhatsApp...`);
+                            window.open(`https://wa.me/${cleanWa}?text=${encodeURIComponent(text)}`, "_blank");
+                        } else {
+                            showToast(`Amplop ${idx + 1} terbuka! 🎉`);
+                        }
+                    });
+                }
+                grid.appendChild(btn);
+            });
+
+            if (hasSelection) {
+                const v = appConfig.vouchers[chosenEnvelope] || DEFAULT_CONFIG.vouchers[chosenEnvelope];
+                const hasScript = !!(appConfig.scriptUrl || "").trim();
+                const cleanWa = (appConfig.waNumber || "").replace(/\D/g, "");
+                const hasWa = !hasScript && cleanWa.length >= 8;
+                revealedBox.classList.remove("hidden");
+                revealedBox.innerHTML = `
+                    <div class="envelope-reveal-anim glass-card-warm rounded-3xl p-5 border border-amber-300/45 text-center shadow-[0_0_32px_rgba(251,191,36,0.22)]">
+                        <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-300/35 text-[10px] font-semibold uppercase tracking-widest text-amber-200 mb-2">
+                            Hadiah dari Amplop ${chosenEnvelope + 1}
+                        </span>
+                        <h3 class="font-serif-display text-2xl font-bold text-rose-100 mb-1.5">${v.title}</h3>
+                        <p class="text-xs text-white/85 leading-relaxed">${v.desc}</p>
+                        ${hasWa ? `
+                            <p class="text-[11px] text-emerald-300/90 mt-3">
+                                ✓ Pesan klaim otomatis diarahkan ke WhatsApp
+                            </p>
+                        ` : ""}
+                    </div>
+                `;
+            } else {
+                revealedBox.classList.add("hidden");
+                revealedBox.innerHTML = "";
+            }
+        }
+
+        /* ==========================================
+           SETTINGS MODAL & PER-PHOTO FILTERS
+           ========================================== */
+        function renderFilterGrid(containerId, currentVal, onSelect) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+            container.innerHTML = "";
+            PHOTO_FILTERS.forEach(f => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = `filter-option rounded-xl border border-white/10 px-2 py-1.5 text-[10px] font-medium text-white/80 hover:bg-white/10 transition ${currentVal === f.id ? "active text-amber-200" : ""}`;
+                btn.textContent = f.name;
+                btn.addEventListener("click", () => {
+                    onSelect(f.id);
+                    renderFilterGrid(containerId, f.id, onSelect);
+                });
+                container.appendChild(btn);
+            });
+        }
+
+        function setPreviewThumb(previewId, src, filterId) {
+            const img = document.getElementById(previewId);
+            if (!img) return;
+            img.className = `w-full h-full object-cover ${getFilterClass(filterId)}`;
+            if (src && src.trim()) {
+                img.src = src.trim();
+                img.classList.remove("hidden");
+            } else {
+                img.classList.add("hidden");
+            }
+        }
+
+        function updateYtBadge() {
+            const val = document.getElementById("cfgYoutube").value.trim();
+            const badge = document.getElementById("ytParseBadge");
+            const id = extractYouTubeId(val);
+            if (id) {
+                badge.textContent = `ID: ${id}`;
+                badge.className = "inline-flex items-center justify-center h-5 text-[10px] px-2 rounded-full bg-emerald-400/20 text-emerald-200 leading-none shrink-0";
+            } else {
+                badge.textContent = "Melodi Bawaan";
+                badge.className = "inline-flex items-center justify-center h-5 text-[10px] px-2 rounded-full bg-white/10 text-white/60 leading-none shrink-0";
+            }
+        }
+
+        function openSettingsModal() {
+            document.getElementById("cfgRecipient").value = appConfig.recipient || "";
+            document.getElementById("cfgSender").value = appConfig.sender || "";
+            document.getElementById("cfgHeroTitle").value = appConfig.heroTitle || "";
+            document.getElementById("cfgHeroSubtitle").value = appConfig.heroSubtitle || "";
+            document.getElementById("cfgWa").value = appConfig.waNumber || "";
+            document.getElementById("cfgWaMessage").value = appConfig.waMessage || DEFAULT_CONFIG.waMessage;
+            document.getElementById("cfgScriptUrl").value = appConfig.scriptUrl || "";
+            document.getElementById("cfgYoutube").value = appConfig.youtubeUrl || "";
+            updateYtBadge();
+
+            document.getElementById("cfgCakeSecret").value = appConfig.cakeSecret || "";
+            document.getElementById("cfgFogTitle").value = appConfig.fogTitle || "";
+            document.getElementById("cfgFogText").value = appConfig.fogText || "";
+            document.getElementById("cfgLetterTitle").value = appConfig.letterTitle || "";
+            document.getElementById("cfgLetterSalutation").value = appConfig.letterSalutation || "";
+            document.getElementById("cfgLetterBody").value = appConfig.letterBody || "";
+            document.getElementById("cfgLetterClosing").value = appConfig.letterClosing || "";
+            document.getElementById("cfgClosingTitle").value = appConfig.closingTitle || "";
+            document.getElementById("cfgClosingText").value = appConfig.closingText || "";
+
+            document.getElementById("cfgPhotoFog").value = appConfig.photoFog || "";
+            document.getElementById("cfgPhoto1").value = appConfig.photos[0] || "";
+            document.getElementById("cfgPhoto2").value = appConfig.photos[1] || "";
+            document.getElementById("cfgPhoto3").value = appConfig.photos[2] || "";
+            document.getElementById("cfgCap1").value = appConfig.captions[0] || "";
+            document.getElementById("cfgCap2").value = appConfig.captions[1] || "";
+            document.getElementById("cfgCap3").value = appConfig.captions[2] || "";
+
+            tempFilterFog = appConfig.filterFog || "original";
+            tempPhotoFilters = [...(appConfig.photoFilters || ["original", "original", "original"])];
+
+            setPreviewThumb("prevImgFog", appConfig.photoFog, tempFilterFog);
+            setPreviewThumb("prevImg1", appConfig.photos[0], tempPhotoFilters[0]);
+            setPreviewThumb("prevImg2", appConfig.photos[1], tempPhotoFilters[1]);
+            setPreviewThumb("prevImg3", appConfig.photos[2], tempPhotoFilters[2]);
+
+            renderFilterGrid("filterGridFog", tempFilterFog, (f) => {
+                tempFilterFog = f;
+                setPreviewThumb("prevImgFog", document.getElementById("cfgPhotoFog").value, f);
+            });
+            [0, 1, 2].forEach(i => {
+                renderFilterGrid(`filterGrid${i + 1}`, tempPhotoFilters[i], (f) => {
+                    tempPhotoFilters[i] = f;
+                    setPreviewThumb(`prevImg${i + 1}`, document.getElementById(`cfgPhoto${i + 1}`).value, f);
+                });
+            });
+
+            for (let i = 0; i < 3; i++) {
+                document.getElementById(`cfgVTitle${i + 1}`).value = (appConfig.vouchers[i] && appConfig.vouchers[i].title) || "";
+                document.getElementById(`cfgVDesc${i + 1}`).value = (appConfig.vouchers[i] && appConfig.vouchers[i].desc) || "";
+            }
+
+            const modal = document.getElementById("settingsModal");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+        }
+
+        function closeSettingsModal() {
+            const modal = document.getElementById("settingsModal");
+            modal.classList.add("hidden");
+            modal.classList.remove("flex");
+        }
+
+        function saveFromSettingsModal() {
+            appConfig.recipient = document.getElementById("cfgRecipient").value.trim() || DEFAULT_CONFIG.recipient;
+            appConfig.sender = document.getElementById("cfgSender").value.trim() || DEFAULT_CONFIG.sender;
+            appConfig.heroTitle = document.getElementById("cfgHeroTitle").value.trim() || DEFAULT_CONFIG.heroTitle;
+            appConfig.heroSubtitle = document.getElementById("cfgHeroSubtitle").value.trim() || DEFAULT_CONFIG.heroSubtitle;
+            appConfig.waNumber = document.getElementById("cfgWa").value.replace(/\D/g, "");
+            appConfig.waMessage = document.getElementById("cfgWaMessage").value.trim() || DEFAULT_CONFIG.waMessage;
+            appConfig.scriptUrl = document.getElementById("cfgScriptUrl").value.trim();
+            appConfig.youtubeUrl = document.getElementById("cfgYoutube").value.trim();
+
+            appConfig.cakeSecret = document.getElementById("cfgCakeSecret").value.trim() || DEFAULT_CONFIG.cakeSecret;
+            appConfig.fogTitle = document.getElementById("cfgFogTitle").value.trim() || DEFAULT_CONFIG.fogTitle;
+            appConfig.fogText = document.getElementById("cfgFogText").value.trim() || DEFAULT_CONFIG.fogText;
+            appConfig.letterTitle = document.getElementById("cfgLetterTitle").value.trim() || DEFAULT_CONFIG.letterTitle;
+            appConfig.letterSalutation = document.getElementById("cfgLetterSalutation").value.trim() || DEFAULT_CONFIG.letterSalutation;
+            appConfig.letterBody = document.getElementById("cfgLetterBody").value.trim() || DEFAULT_CONFIG.letterBody;
+            appConfig.letterClosing = document.getElementById("cfgLetterClosing").value.trim() || DEFAULT_CONFIG.letterClosing;
+            appConfig.closingTitle = document.getElementById("cfgClosingTitle").value.trim() || DEFAULT_CONFIG.closingTitle;
+            appConfig.closingText = document.getElementById("cfgClosingText").value.trim() || DEFAULT_CONFIG.closingText;
+
+            appConfig.photoFog = document.getElementById("cfgPhotoFog").value.trim();
+            appConfig.photos = [
+                document.getElementById("cfgPhoto1").value.trim(),
+                document.getElementById("cfgPhoto2").value.trim(),
+                document.getElementById("cfgPhoto3").value.trim()
+            ];
+            appConfig.captions = [
+                document.getElementById("cfgCap1").value.trim() || DEFAULT_CONFIG.captions[0],
+                document.getElementById("cfgCap2").value.trim() || DEFAULT_CONFIG.captions[1],
+                document.getElementById("cfgCap3").value.trim() || DEFAULT_CONFIG.captions[2]
+            ];
+            appConfig.filterFog = tempFilterFog;
+            appConfig.photoFilters = [...tempPhotoFilters];
+
+            appConfig.vouchers = [0, 1, 2].map(i => ({
+                title: document.getElementById(`cfgVTitle${i + 1}`).value.trim() || DEFAULT_CONFIG.vouchers[i].title,
+                desc: document.getElementById(`cfgVDesc${i + 1}`).value.trim() || DEFAULT_CONFIG.vouchers[i].desc
+            }));
+
+            saveConfigToStorage();
+            applyConfigToUI();
+            closeSettingsModal();
+            showToast("Perubahan berhasil disimpan ✨");
+        }
+
+        function compressImageFile(file, callback) {
+            const reader = new FileReader();
+            reader.onload = (e) => {
+                const img = new Image();
+                img.onload = () => {
+                    const maxSize = 680;
+                    let w = img.width;
+                    let h = img.height;
+                    if (w > h && w > maxSize) {
+                        h = Math.round((h * maxSize) / w);
+                        w = maxSize;
+                    } else if (h >= w && h > maxSize) {
+                        w = Math.round((w * maxSize) / h);
+                        h = maxSize;
+                    }
+                    const canvas = document.createElement("canvas");
+                    canvas.width = w;
+                    canvas.height = h;
+                    const ctx = canvas.getContext("2d");
+                    ctx.drawImage(img, 0, 0, w, h);
+                    callback(canvas.toDataURL("image/jpeg", 0.72));
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        /* ==========================================
+           PARTICLES: STARS & CONFETTI
+           ========================================== */
+        function initStars() {
+            const canvas = document.getElementById("starsCanvas");
+            if (!canvas) return;
+            const ctx = canvas.getContext("2d");
+            let stars = [];
+            const resize = () => {
+                canvas.width = canvas.parentElement.clientWidth;
+                canvas.height = canvas.parentElement.clientHeight;
+                stars = Array.from({ length: 42 }, () => ({
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    r: Math.random() * 1.6 + 0.4,
+                    a: Math.random(),
+                    s: (Math.random() * 0.015) + 0.005
+                }));
+            };
+            resize();
+            window.addEventListener("resize", resize);
+            const draw = () => {
+                ctx.clearRect(0, 0, canvas.width, canvas.height);
+                stars.forEach(st => {
+                    st.a += st.s;
+                    const alpha = (Math.sin(st.a) + 1) / 2 * 0.7 + 0.15;
+                    ctx.fillStyle = `rgba(255, 240, 248, ${alpha})`;
+                    ctx.beginPath();
+                    ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+                requestAnimationFrame(draw);
+            };
+            draw();
+        }
+
+        let confettiParticles = [];
+        let confettiAnimating = false;
+        function burstConfetti(count = 55) {
+            const canvas = document.getElementById("confettiCanvas");
+            if (!canvas) return;
+            canvas.width = canvas.parentElement.clientWidth;
+            canvas.height = canvas.parentElement.clientHeight;
+            const colors = ["#f472b6", "#fde68a", "#c084fc", "#fda4af", "#ffffff"];
+            for (let i = 0; i < count; i++) {
+                confettiParticles.push({
+                    x: canvas.width / 2,
+                    y: canvas.height * 0.42,
+                    vx: (Math.random() - 0.5) * 10,
+                    vy: (Math.random() - 1.15) * 9,
+                    size: Math.random() * 6 + 4,
+                    color: colors[i % colors.length],
+                    rot: Math.random() * 360,
+                    vrot: (Math.random() - 0.5) * 12,
+                    life: 1
+                });
+            }
+            if (!confettiAnimating) {
+                confettiAnimating = true;
+                const ctx = canvas.getContext("2d");
+                const animate = () => {
+                    ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    confettiParticles = confettiParticles.filter(p => p.life > 0);
+                    confettiParticles.forEach(p => {
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.22;
+                        p.rot += p.vrot;
+                        p.life -= 0.014;
+                        ctx.save();
+                        ctx.globalAlpha = Math.max(0, p.life);
+                        ctx.translate(p.x, p.y);
+                        ctx.rotate((p.rot * Math.PI) / 180);
+                        ctx.fillStyle = p.color;
+                        ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+                        ctx.restore();
+                    });
+                    if (confettiParticles.length > 0) {
+                        requestAnimationFrame(animate);
+                    } else {
+                        confettiAnimating = false;
+                        ctx.clearRect(0, 0, canvas.width, canvas.height);
+                    }
+                };
+                animate();
+            }
+        }
+
+        /* ==========================================
+           EVENT LISTENERS INIT
+           ========================================== */
+        document.addEventListener("DOMContentLoaded", () => {
+            initStars();
+            applyConfigToUI();
+            goToStage(0);
+
+            // Start Button
+            document.getElementById("startBtn").addEventListener("click", () => {
+                startMusic();
+                goToStage(1);
+            });
+
+            // Audio Controls
+            document.getElementById("audioToggleBtn").addEventListener("click", () => {
+                if (isPlayingMusic) stopMusic();
+                else startMusic();
+            });
+            document.getElementById("closeYoutubeBtn").addEventListener("click", stopMusic);
+
+            // Bottom Navigation
+            document.getElementById("prevStageBtn").addEventListener("click", () => goToStage(currentStage - 1));
+            document.getElementById("nextStageBtn").addEventListener("click", () => goToStage(currentStage + 1));
+
+            // Stage 1: Cake
+            document.getElementById("candleArea").addEventListener("click", blowCandle);
+            document.getElementById("blowCandleBtn").addEventListener("click", blowCandle);
+            document.getElementById("cakeSlider").addEventListener("input", (e) => updateCakeCut(e.target.value));
+
+            // Stage 2: Fog Scratch
+            const fogCanvas = document.getElementById("fogCanvas");
+            fogCanvas.addEventListener("pointerdown", (e) => {
+                isDrawingFog = true;
+                scratchAt(e.clientX, e.clientY);
+            });
+            window.addEventListener("pointermove", (e) => {
+                if (!isDrawingFog) return;
+                scratchAt(e.clientX, e.clientY);
+            });
+            window.addEventListener("pointerup", () => { isDrawingFog = false; });
+            document.getElementById("clearFogBtn").addEventListener("click", clearFogAll);
+
+            // Stage 3: Polaroid Lightbox Preview
+            const lightboxModal = document.getElementById("lightboxModal");
+            const lightboxImg = document.getElementById("lightboxImg");
+            const lightboxPlaceholder = document.getElementById("lightboxPlaceholder");
+            const lightboxPhText = document.getElementById("lightboxPhText");
+            const lightboxCaption = document.getElementById("lightboxCaption");
+            const placeholderStyles = [
+                { label: "Awal Cerita", bg: "bg-gradient-to-br from-purple-900 via-fuchsia-800 to-rose-700" },
+                { label: "Tawa Bahagia", bg: "bg-gradient-to-br from-rose-900 via-pink-800 to-amber-700" },
+                { label: "Menua Bersama", bg: "bg-gradient-to-br from-indigo-900 via-purple-800 to-pink-800" }
+            ];
+            const closeLightbox = () => {
+                lightboxModal.classList.add("hidden");
+                lightboxModal.classList.remove("flex");
+            };
+            document.querySelectorAll(".polaroid[data-polaroid-idx]").forEach(card => {
+                card.addEventListener("click", () => {
+                    const idx = parseInt(card.dataset.polaroidIdx, 10);
+                    const src = appConfig.photos && appConfig.photos[idx];
+                    if (src && src.trim()) {
+                        const filterCls = getFilterClass((appConfig.photoFilters && appConfig.photoFilters[idx]) || "original");
+                        lightboxImg.src = src.trim();
+                        lightboxImg.className = `w-full max-h-[70dvh] object-contain bg-black ${filterCls}`;
+                        lightboxImg.classList.remove("hidden");
+                        lightboxPlaceholder.classList.add("hidden");
+                        lightboxPlaceholder.classList.remove("flex");
+                    } else {
+                        const ph = placeholderStyles[idx] || placeholderStyles[0];
+                        lightboxImg.classList.add("hidden");
+                        lightboxPhText.textContent = ph.label;
+                        lightboxPlaceholder.className = `w-full h-72 flex flex-col items-center justify-center text-center p-6 ${ph.bg}`;
+                    }
+                    lightboxCaption.textContent = (appConfig.captions && appConfig.captions[idx]) || DEFAULT_CONFIG.captions[idx];
+                    lightboxModal.classList.remove("hidden");
+                    lightboxModal.classList.add("flex");
+                });
+            });
+            document.getElementById("closeLightboxBtn").addEventListener("click", closeLightbox);
+            lightboxModal.addEventListener("click", (e) => {
+                if (e.target.id === "lightboxModal") closeLightbox();
+            });
+
+            // Stage 4: Replay
+            document.getElementById("replayBtn").addEventListener("click", () => {
+                candleBlown = false;
+                cakeOpened = false;
+                fogInitialized = false;
+                document.getElementById("flameEl").style.opacity = "1";
+                document.getElementById("blowCandleBtn").classList.remove("hidden");
+                document.getElementById("cutSliderContainer").classList.add("hidden");
+                document.getElementById("cakeUnlockedBanner").classList.add("hidden");
+                document.getElementById("cakeSlider").value = "0";
+                updateCakeCut(0);
+                goToStage(0);
+            });
+
+            // Settings Modal
+            document.getElementById("openSettingsBtn").addEventListener("click", openSettingsModal);
+            document.getElementById("closeSettingsBtn").addEventListener("click", closeSettingsModal);
+            document.getElementById("saveConfigBtn").addEventListener("click", saveFromSettingsModal);
+            document.getElementById("settingsModal").addEventListener("click", (e) => {
+                if (e.target.id === "settingsModal") closeSettingsModal();
+            });
+
+            // Settings Tabs
+            document.querySelectorAll(".edit-tab").forEach(tab => {
+                tab.addEventListener("click", () => {
+                    document.querySelectorAll(".edit-tab").forEach(t => {
+                        t.classList.remove("active");
+                        t.classList.add("text-white/70");
+                    });
+                    tab.classList.add("active");
+                    tab.classList.remove("text-white/70");
+                    document.querySelectorAll(".edit-tab-panel").forEach(p => p.classList.add("hidden"));
+                    document.getElementById(tab.dataset.tab).classList.remove("hidden");
+                });
+            });
+
+            // YouTube badge & test button
+            document.getElementById("cfgYoutube").addEventListener("input", updateYtBadge);
+            document.getElementById("testYtBtn").addEventListener("click", () => {
+                const url = document.getElementById("cfgYoutube").value.trim();
+                startMusic(url);
+                showToast("Mencoba memutar musik...");
+            });
+
+            // Photo Upload Inputs
+            document.querySelectorAll(".photo-upload-input").forEach(input => {
+                input.addEventListener("change", (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (!file) return;
+                    const targetId = input.dataset.target;
+                    const previewId = input.dataset.preview;
+                    compressImageFile(file, (dataUrl) => {
+                        document.getElementById(targetId).value = dataUrl;
+                        const filterId = targetId === "cfgPhotoFog"
+                            ? tempFilterFog
+                            : tempPhotoFilters[parseInt(targetId.replace("cfgPhoto", ""), 10) - 1] || "original";
+                        setPreviewThumb(previewId, dataUrl, filterId);
+                        showToast("Foto siap disimpan!");
+                    });
+                });
+            });
+
+            // Reset Envelope Button
+            document.getElementById("resetEnvelopeBtn").addEventListener("click", () => {
+                try { localStorage.removeItem(ENVELOPE_KEY); } catch (e) {}
+                renderEnvelopes();
+                showToast("Pilihan amplop di-reset!");
+            });
+
+            // Copy Share Link Button
+            document.getElementById("copyShareLinkBtn").addEventListener("click", () => {
+                try {
+                    const shareData = { ...appConfig };
+                    const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(shareData))));
+                    const url = `${window.location.origin}${window.location.pathname}?data=${encoded}`;
+                    if (navigator.clipboard && navigator.clipboard.writeText) {
+                        navigator.clipboard.writeText(url).then(() => {
+                            showToast("Link bagikan berhasil disalin! 🔗");
+                        }).catch(() => {
+                            showToast("Gagal menyalin otomatis, coba lagi.");
+                        });
+                    } else {
+                        showToast("Browser tidak mendukung salin otomatis.");
+                    }
+                } catch (e) {
+                    showToast("Ukuran foto terlalu besar untuk link. Gunakan URL foto.");
+                }
+            });
+        });
+    </script>
+</body>
+</html>
